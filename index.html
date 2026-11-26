@@ -92,6 +92,9 @@
     .soon { display: grid; gap: 14px; }
     @media (min-width: 760px) { .soon { grid-template-columns: repeat(3, 1fr); } }
     .soon .card { border-style: dashed; }
+    .course-other { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .course-other > div:first-child { flex: 1; min-width: 240px; }
+    .course-other .ctas { margin: 0; }
     .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
 
     .about { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; padding: 24px; }
@@ -110,7 +113,6 @@
     <div class="wrap">
       <a class="brand" href="#top"><span class="logo" aria-hidden="true">♪</span> Everything Sound Academy</a>
       <span class="spacer"></span>
-      <a class="btn small" href="#recording">Recording</a>
       <a class="btn small primary" href="https://theory.everythingsoundacademy.com/">Start free</a>
     </div>
   </header>
@@ -221,54 +223,20 @@
       </div>
     </section>
 
-    <section class="block" id="recording">
-      <div class="wrap">
-        <p class="eyebrow">New course</p>
-        <h2 class="title">Recording and Signal Flow</h2>
-        <p class="sub">From the live room to the control room and back, on a desk simulator laid out like the SSL AWS 900: gain staging, the four metering stages, Pro Tools in and out, cue mixes, troubleshooting and a scored signal flow exam.</p>
-        <div class="modules">
-          <article class="card module">
-            <span class="free">Free</span>
-            <h3>Module 1 · The live room</h3>
-            <ol>
-              <li>The live room and its cables</li>
-              <li>Stands and microphones</li>
-              <li>The tie box and talking between rooms</li>
-            </ol>
-          </article>
-          <article class="card module">
-            <h3>Module 2 · Control room signal flow</h3>
-            <ol start="4">
-              <li>Gain staging</li>
-              <li>Metering stages 1 to 4</li>
-              <li>Pro Tools in and out</li>
-              <li>Troubleshooting</li>
-              <li>Cues and foldback</li>
-              <li>The patchbay and track buses</li>
-              <li>The signal flow exam</li>
-            </ol>
-          </article>
-          <article class="card module">
-            <h3>Modules 3 to 5</h3>
-            <ol start="11">
-              <li>Microphones and stereo techniques</li>
-              <li>Pro Tools: editing, comping, automation</li>
-              <li>Mixing on the console, printing the mix</li>
-            </ol>
-          </article>
-        </div>
-        <p class="note">Module 1 is free. The desk tasks, the exam, XP and badges are for enrolled students: create your account with the class code from your teacher. Already in Music Theory? Use the same account and add the Recording code.</p>
-        <div class="ctas" style="margin-top:12px">
-          <a class="btn primary" href="https://recording.everythingsoundacademy.com/lesson.html?lesson=rec-01-cables">Start Module 1 free →</a>
-          <a class="btn" href="https://recording.everythingsoundacademy.com/account.html">Enrol with a class code</a>
-        </div>
-      </div>
-    </section>
-
     <section class="block">
       <div class="wrap">
-        <h2 class="title">Coming next</h2>
-        <p class="sub">New courses on the same platform, with the same Watch, Play, Create approach. Follow on <a href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a> or <a href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a> to hear first.</p>
+        <h2 class="title">Other courses</h2>
+        <p class="sub">More courses on the same platform, with the same Watch, Play, Create approach. Follow on <a href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a> or <a href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a> to hear first.</p>
+        <article class="card course-other" id="recording">
+          <div>
+            <span class="free">Module 1 free</span>
+            <h3>Recording and Signal Flow</h3>
+            <p>From the live room to the control room and back, on a desk simulator laid out like the SSL AWS 900: gain staging, metering, Pro Tools in and out, cue mixes and a scored signal flow exam. Already in Music Theory? Use the same account.</p>
+          </div>
+          <div class="ctas">
+            <a class="btn" href="https://recording.everythingsoundacademy.com/">See the Recording course →</a>
+          </div>
+        </article>
         <div class="soon">
           <article class="card"><span class="tag">Coming soon</span><h3>Composition &amp; Counterpoint</h3><p>Form, phrasing and writing several melodies that move together.</p></article>
           <article class="card"><span class="tag">Coming soon</span><h3>Sound Design for Games</h3><p>Designing sounds that react, loop and tell the player what is happening.</p></article>
