@@ -308,6 +308,8 @@
       });
 
       let ctx = null;
+      let sounding = []; // [oscillators, gain] of the notes still playing
+      let flashes = [];  // timers that light and unlight keys
       function tone(midi, at, dur = 0.55) {
         const f = 440 * 2 ** ((midi - 69) / 12);
         const o = ctx.createOscillator();
@@ -321,10 +323,35 @@
         g.gain.exponentialRampToValueAtTime(0.28, at + 0.02);
         g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
         o.start(at); o2.start(at); o.stop(at + dur + 0.05); o2.stop(at + dur + 0.05);
+        sounding.push({ oscs: [o, o2], g });
+      }
+      // Silence whatever is still playing, so a new play never stacks on top of an old one.
+      function stopAll() {
+        if (ctx) {
+          const now = ctx.currentTime;
+          for (const { oscs, g } of sounding) {
+            try {
+              g.gain.cancelScheduledValues(now);
+              g.gain.setTargetAtTime(0.0001, now, 0.01);
+              oscs.forEach((o) => o.stop(now + 0.06));
+            } catch (e) { /* already stopped */ }
+          }
+        }
+        sounding = [];
+        flashes.forEach(clearTimeout);
+        flashes = [];
+        Object.values(keyEl).forEach((k) => k.classList.remove('on'));
       }
       function flash(m, delayMs) {
-        setTimeout(() => { keyEl[m]?.classList.add('on'); setTimeout(() => keyEl[m]?.classList.remove('on'), 500); }, delayMs);
+        flashes.push(setTimeout(() => {
+          keyEl[m]?.classList.add('on');
+          flashes.push(setTimeout(() => keyEl[m]?.classList.remove('on'), 500));
+        }, delayMs));
       }
+      // The step waiting after an answer (next round, or the final score). Pressing ▶ runs it at once.
+      let next = null, nextTimer = null;
+      function later(fn, ms) { next = fn; nextTimer = setTimeout(runNext, ms); }
+      function runNext() { clearTimeout(nextTimer); const fn = next; next = null; if (fn) fn(); }
 
       let round = 0, score = 0, q = null, answered = false;
       const all = [...whites, ...blacks].sort((a, b) => a - b);
@@ -341,11 +368,13 @@
       function play() {
         if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume();
+        stopAll();
         const t = ctx.currentTime + 0.05;
         tone(q.a, t); tone(q.b, t + 0.7);
         flash(q.a, 50); flash(q.b, 750);
       }
       playBtn.addEventListener('click', () => {
+        if (next) { runNext(); return; } // skip the wait: straight to the next round (or the score)
         if (round >= 3) { round = 0; score = 0; playBtn.textContent = '▶ Play the notes'; newQuestion(); }
         play();
       });
@@ -361,9 +390,9 @@
         status.textContent = `${ok ? '✓ Right!' : '✗ Not quite.'} The second note was ${d} semitone${d === 1 ? '' : 's'} ${q.answer === 'higher' ? 'higher' : 'lower'}.`;
         round++;
         if (round < 3) {
-          setTimeout(() => { newQuestion(); play(); }, 1600);
+          later(() => { newQuestion(); play(); }, 1600);
         } else {
-          setTimeout(() => {
+          later(() => {
             scoreEl.textContent = `${score} / 3`;
             status.textContent = score === 3 ? 'Perfect! You have the ears for it: lesson 1 is waiting.' : 'Nice start: lesson 1 trains exactly this.';
             playBtn.textContent = '↻ Play again';
