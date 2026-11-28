@@ -89,6 +89,26 @@
     .daws { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .daws span { font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: var(--surface-2); }
 
+    /* ZEN MASTER teaser (remove this block and the section marked ZEN MASTER to take it out) */
+    .zen { position: relative; overflow: hidden; display: grid; gap: 20px; align-items: center; border-radius: var(--radius); padding: 28px 24px;
+      background: radial-gradient(120% 90% at 22% 50%, #2a2219 0%, #12110d 60%); color: #f1ede4; border: 1px solid #2c2820; }
+    @media (min-width: 760px) { .zen { grid-template-columns: 200px 1fr; padding: 36px 40px; gap: 32px; } }
+    .zen-fig { justify-self: center; width: 170px; height: 170px; }
+    .zen-fig svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .zen-fig .glow { fill: url(#zenGlow); transform-origin: 80px 80px; animation: zen-glow 6s ease-in-out infinite; }
+    .zen-fig .shape { fill: #0b0a08; }
+    .zen-fig .eyes { stroke: color-mix(in srgb, var(--accent) 75%, #fff); stroke-width: 2; fill: none; stroke-linecap: round; opacity: 0; transition: opacity .6s; }
+    .zen.speaking .zen-fig .eyes { opacity: 0.9; }
+    @keyframes zen-glow { 50% { transform: scale(1.06); opacity: 0.75; } }
+    .zen .eyebrow { color: color-mix(in srgb, var(--accent) 80%, #fff); }
+    .zen h2.title { color: #f6f1e7; }
+    .zen p { margin: 0 0 18px; color: #b9b1a3; max-width: 34em; }
+    .zen .btn { background: transparent; color: #f1ede4; border-color: #4a4337; }
+    .zen-quote { min-height: 1.6em; margin: 14px 0 0 !important; font-style: italic; color: #f1ede4 !important; opacity: 0; transition: opacity .8s; }
+    .zen-quote.on { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .zen-fig .glow { animation: none; } }
+    /* end ZEN MASTER */
+
     .soon { display: grid; gap: 14px; }
     @media (min-width: 760px) { .soon { grid-template-columns: repeat(3, 1fr); } }
     .soon .card { border-style: dashed; }
@@ -200,6 +220,35 @@
         </div>
       </div>
     </section>
+
+    <!-- ZEN MASTER: a teaser for the final challenge. Remove from here to "end ZEN MASTER" to take it out. -->
+    <section class="block">
+      <div class="wrap">
+        <div class="zen" id="zen">
+          <div class="zen-fig" aria-hidden="true">
+            <svg viewBox="0 0 160 160">
+              <defs><radialGradient id="zenGlow"><stop offset="0" stop-color="#e8743b" stop-opacity=".55"/><stop offset=".55" stop-color="#e8743b" stop-opacity=".12"/><stop offset="1" stop-color="#e8743b" stop-opacity="0"/></radialGradient></defs>
+              <circle class="glow" cx="80" cy="80" r="80"/>
+              <g class="shape">
+                <path d="M20 150 C 24 104, 50 88, 80 88 C 110 88, 136 104, 140 150 Z"/>
+                <circle cx="80" cy="58" r="26"/>
+                <ellipse cx="54" cy="60" rx="4" ry="7"/><ellipse cx="106" cy="60" rx="4" ry="7"/>
+                <path d="M62 70 C 64 98, 96 98, 98 70 Z"/>
+              </g>
+              <path class="eyes" d="M66 58 q 5 3 10 0 M84 58 q 5 3 10 0"/>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">The final challenge</p>
+            <h2 class="title">Will you ever be able to challenge the Music Theory Zen Master?</h2>
+            <p>At the end of the course, someone is waiting. Four gates. No hints. One mistake, and the gate closes.</p>
+            <button type="button" class="btn small" id="zen-hear">▶ Hear him</button>
+            <p class="zen-quote" id="zen-quote" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end ZEN MASTER -->
 
     <section class="block">
       <div class="wrap">
@@ -401,6 +450,30 @@
       }));
       newQuestion();
     })();
+
+    // ZEN MASTER teaser: one of his recorded lines from the course site, the words shown while he speaks.
+    (() => {
+      const box = document.getElementById('zen');
+      const btn = document.getElementById('zen-hear');
+      const quote = document.getElementById('zen-quote');
+      if (!box || !btn) return;
+      const line = { file: 'zen-locked', words: '“The cup is not yet full. Finish every lesson. Then come.”' };
+      let a = null;
+      const stop = () => { box.classList.remove('speaking'); btn.textContent = '▶ Hear him'; };
+      btn.addEventListener('click', () => {
+        if (a && !a.paused) { a.pause(); stop(); return; }
+        a = a || new Audio(`https://theory.everythingsoundacademy.com/audio/zen/${line.file}.mp3`);
+        a.currentTime = 0;
+        a.onended = stop;
+        a.onerror = stop;
+        quote.textContent = line.words;
+        quote.classList.add('on');
+        box.classList.add('speaking');
+        btn.textContent = '■ Stop';
+        a.play().catch(stop);
+      });
+    })();
+    // end ZEN MASTER
   </script>
 </body>
 </html>
