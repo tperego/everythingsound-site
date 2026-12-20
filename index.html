@@ -121,7 +121,11 @@
     .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
 
     .about { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; padding: 24px; }
-    .avatar { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.5rem; flex: none; }
+    .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; }
+    #teacher { scroll-margin-top: 90px; }
+    .with { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--ink-2); font-size: .95rem; text-decoration: none; }
+    .with img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+    .with strong { color: var(--ink); }
     .about > div { flex: 1 1 260px; }
     .final { text-align: center; padding: 56px 0 64px; }
     .final .ctas { justify-content: center; }
@@ -152,6 +156,7 @@
           <a class="btn" href="https://theory.everythingsoundacademy.com/sandbox.html">Open the Sandbox</a>
         </div>
         <p class="note">No sign-up needed. Your progress is saved in your browser.</p>
+        <a class="with" href="#teacher"><img src="images/tommaso.jpg" width="44" height="44" alt=""><span>Your teacher: <strong>Dr Tommaso Perego</strong></span></a>
       </div>
 
       <aside class="try" aria-labelledby="try-title">
@@ -300,12 +305,12 @@
 
     <section class="block">
       <div class="wrap">
-        <div class="card about">
-          <span class="avatar" aria-hidden="true">TP</span>
+        <div class="card about" id="teacher">
+          <img class="avatar" src="images/tommaso.jpg" width="120" height="120" alt="Tommaso Perego, smiling" loading="lazy">
           <div>
             <p class="eyebrow">Your teacher</p>
             <h2 class="title">Tommaso Perego</h2>
-            <p class="sub" style="margin-bottom:12px">Composer, sound designer and spatial audio researcher. Senior Lecturer at UEL and SAE.</p>
+            <p class="sub" style="margin-bottom:12px">Composer, sound designer and spatial audio researcher. Senior Lecturer at UEL.</p>
             <div class="ctas">
               <a class="btn small" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a>
               <a class="btn small" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a>
