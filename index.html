@@ -2,456 +2,622 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Everything Sound Academy · Learn music theory by playing it</title>
   <meta name="description" content="Short videos, exercises that check themselves, and a free composing Sandbox, right in your browser. Start the Music Theory course free: no sign-up.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#e8743b">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://everythingsoundacademy.com/">
   <meta property="og:title" content="Everything Sound Academy · Learn music theory by playing it">
   <meta property="og:description" content="Short videos, instant-feedback exercises and a free composing Sandbox, in your browser. No sign-up.">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://everythingsoundacademy.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='6' fill='%2314110f'/%3E%3Cpath d='M5 27H29M10 21H29M14 15H29M18 9H29' stroke='%23ff6a13' stroke-width='3.6'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8743b'/%3E%3Cpath d='M12 22V9l11-2v13' stroke='white' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='9.5' cy='22' r='3' fill='white'/%3E%3Ccircle cx='20.5' cy='20' r='3' fill='white'/%3E%3C/svg%3E">
   <style>
-    @font-face { font-family: "Archivo"; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo.woff2) format("woff2"); }
-    @font-face { font-family: "Bodoni Moda"; font-weight: 600; font-display: swap; src: url(fonts/bodoni-moda.woff2) format("woff2"); }
     :root {
+      --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f1eee7; --ink: #1d1b18; --ink-2: #5d5850; --line: #e2ddd2;
+      --accent: #e8743b; --accent-ink: #ffffff; --accent-soft: #fdeee6; --accent-text: #c4561f; --ok: #2f8f5b; --bad: #c2453b;
+      --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
+      --fn-T: #2a9d8f; --fn-PD: #e0a028; --fn-D: #d9534f;
       color-scheme: light;
-      --field: #ffffff; --ink: #14110f; --s1: #ffffff; --s2: #ff6a13; --close: #ff6a13; --sun: #ff6a13; --sun-hot: #ffe2b8; --recording: #d81048;
-      --paper: #ffffff; --text: #14110f; --soft: #514e4c; --line: #d9d9d8; --tint: #e9e9e9;
-      --side: max(5vw, 20px); --head: "Bodoni Moda", Didot, "Times New Roman", serif; --head-weight: 600; --track: -0.035em;
     }
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--text); font: 400 17px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ol, ul { margin: 0; }
-h1, h2 { font-family: var(--head); font-weight: var(--head-weight); font-stretch: 112%; line-height: 1; letter-spacing: var(--track); text-wrap: balance; }
-/* Bodoni at large sizes draws hairlines too thin to see on screens: use its small-size drawing, which is sturdier. */
-h1, h2, .lessons a { font-variation-settings: "opsz" 18; }
-h1 { font-size: clamp(2.7rem, 7.1vw, 7rem); }
-h2 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
-h3 { font-size: 1.35rem; font-weight: 750; line-height: 1.2; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.band { padding: clamp(56px, 8vw, 120px) var(--side); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border: 2px solid currentColor; border-radius: 3px; background: none; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .12s; }
-.btn:active { transform: translateY(2px); }
-.btn.solid { background: var(--ink); border-color: var(--ink); color: #fff; }
-.btn.light { background: #fff; border-color: #fff; color: var(--ink); }
-.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15140f; --surface: #1f1d18; --surface-2: #2a2721; --ink: #f1ede4; --ink-2: #b2ab9e; --line: #38342c;
+        --accent-soft: #33231b; --accent-text: #f29a6b; color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -0.01em; }
+    .logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 18px; }
+    .spacer { flex: 1; }
+    @media (max-width: 420px) { .brand { font-size: 0.95rem; } .brand .logo { width: 28px; height: 28px; } }
+    /* Phones: room for Log in and Start free next to the name, which may take two lines. */
+    @media (max-width: 480px) { header .wrap { gap: 8px; } .brand { font-size: 0.85rem; line-height: 1.15; gap: 8px; } .brand .logo { flex: none; }
+      header .btn.small { padding: 0 12px; font-size: 0.85rem; min-height: 36px; } }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.small { min-height: 38px; padding: 0 16px; font-size: 0.92rem; }
+    .btn:focus-visible, .choice:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
 
-/* Header and hero: one orange field, one dark body with the strings */
-.top { display: flex; align-items: center; gap: 24px; padding: 18px var(--side); font-weight: 700; }
-.top .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; font-stretch: 112%; font-weight: 800; line-height: 1.05; }
-.top .brand svg { width: 34px; height: 34px; flex: none; }
-.top a:not(.brand) { text-decoration: none; white-space: nowrap; padding: 10px 0; }
-.top a:not(.brand):hover { text-decoration: underline; text-underline-offset: 5px; }
-.hero { background: var(--field); color: var(--ink); }
-.hero h1 { padding: clamp(12px, 2.4vw, 40px) var(--side) 0; max-width: none; position: relative; z-index: 1; pointer-events: none; }
-.stage { position: relative; height: clamp(430px, 40vw, 600px); margin-top: clamp(-90px, -5vw, 0px); }
-.stage .intro { position: absolute; z-index: 2; left: var(--side); top: clamp(80px, 7.5vw, 130px); width: min(31vw, 25em); display: grid; gap: 22px; }
-.stage .intro p { font-size: 1.12rem; font-weight: 500; }
-.harp { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: pointer; }
-.harp .body { fill: var(--ink); }
-.harp .s { fill: none; stroke: var(--s1); stroke-linecap: round; }
-.harp .s.black { stroke: var(--s2); }
-.harp .haze { fill: #fff; opacity: .16; }
-.harp .haze.black { fill: var(--s2); opacity: .3; }
-.harp text { font: 700 14px Archivo, Arial, sans-serif; fill: var(--ink); text-anchor: end; }
-.harp .off { opacity: .28; }
-.ear { margin-top: -1px; position: relative; background: var(--ink); color: #fff; padding: 22px var(--side) 30px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
-.ear strong { font-size: 1.35rem; font-stretch: 112%; font-weight: 800; }
-.ear p { color: #cac9c8; min-height: 1.55em; }
-.ear .btn.right { background: #fff; color: var(--ink); }
-.ear .btn.wrong { opacity: .45; text-decoration: line-through; }
+    .hero { padding-top: 48px; padding-bottom: 28px; display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding-top: 72px; padding-bottom: 48px; } }
+    .eyebrow, .card p.eyebrow { margin: 0 0 10px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+    h1 { margin: 0 0 14px; font-size: clamp(2.1rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { margin: 0 0 22px; font-size: 1.12rem; color: var(--ink-2); max-width: 34em; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .note { margin: 12px 0 0; font-size: 0.9rem; color: var(--ink-2); }
 
-/* Lessons: the type narrows and the line shortens as the pitch goes up */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 64px); margin-top: 40px; }
-.steps p { color: var(--soft); margin-top: 6px; }
-.lessons { list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 80px); }
-.lessons .mod { font-weight: 700; color: var(--soft); padding: 26px 0 4px; }
-.lessons a { display: flex; align-items: baseline; gap: 18px; width: calc(var(--len) * 100%); padding: 9px 0 10px; border-bottom: 3px solid var(--text); text-decoration: none; font-size: clamp(1.25rem, 2.7vw, 2.3rem); font-family: var(--head); font-weight: var(--head-weight); line-height: 1.1; letter-spacing: -0.02em; font-stretch: var(--wide); transition: border-color .15s, color .15s; }
-.lessons a:hover { border-color: var(--s2); }
-.lessons .note { font-variation-settings: normal; margin-left: auto; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0; font-stretch: 100%; color: var(--soft); white-space: nowrap; }
+    .try { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .try h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .try p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.95rem; }
+    .keys { position: relative; height: 110px; margin: 6px 0 14px; border-radius: 10px; overflow: hidden; display: flex; border: 1px solid var(--line); }
+    .keys .w { flex: 1; background: #fbfaf7; border-right: 1px solid #d9d3c7; transition: background .15s; }
+    .keys .w:last-child { border-right: 0; }
+    .keys .b { position: absolute; top: 0; width: 7%; height: 62%; background: #1d1b18; border-radius: 0 0 4px 4px; transition: background .15s; }
+    .keys .on { background: var(--accent) !important; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice { min-height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+    .choice.right { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .choice.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .try-status { min-height: 1.6em; margin: 12px 0 0; font-weight: 600; }
+    .try-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; font-size: 0.9rem; color: var(--ink-2); }
 
-/* The Zen Master: four gates */
-.zen { position: relative; min-height: clamp(420px, 46vw, 700px); background: #23201e; color: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; overflow: hidden; }
-.zen .words { padding: 60px 0 60px var(--side); display: grid; gap: 22px; justify-items: start; position: relative; z-index: 1; }
-.zen .words p { color: #d9d9d8; max-width: 30em; }
-.zen .quote { font-size: 1.25rem; font-weight: 600; min-height: 3.2em; color: #ffb28e !important; }
-.zen svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.zen .sun { transform-origin: 400px 330px; transition: transform .8s; }
-.zen.speaking .sun { transform: scale(1.18); }
+    section.block { padding: 40px 0; }
+    h2.title { margin: 0 0 8px; font-size: clamp(1.6rem, 4.5vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.15; }
+    .sub { margin: 0 0 24px; color: var(--ink-2); max-width: 40em; }
+    .steps { display: grid; gap: 14px; }
+    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .card h3 { margin: 6px 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+    .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 800; }
 
-/* Sandbox: a tune you can write here */
-.grid { display: grid; grid-template-columns: 44px repeat(8, minmax(0, 1fr)); gap: clamp(3px, .5vw, 7px); margin: 36px 0 22px; }
-.grid span { display: grid; place-items: center; font-weight: 700; color: var(--soft); font-size: .95rem; }
-.grid button { height: clamp(34px, 4.1vw, 56px); border: 0; border-radius: 3px; background: var(--tint); cursor: pointer; padding: 0; }
-.grid button:hover { background: var(--line); }
-.grid button.on { background: var(--deg); }
-.grid button.now { box-shadow: inset 0 0 0 3px var(--text); }
+    .modules { display: grid; gap: 14px; }
+    @media (min-width: 860px) { .modules { grid-template-columns: repeat(3, 1fr); } }
+    .module ol { margin: 10px 0 0; padding-left: 1.2em; color: var(--ink-2); font-size: 0.95rem; }
+    .module ol li { margin: 3px 0; }
+    .module ol a { display: inline-block; padding: 3px 0; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .module ol a:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+    .free { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; background: var(--ok); color: #fff; }
+    .sandbox { display: grid; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    @media (min-width: 860px) { .sandbox { grid-template-columns: 1.2fr 0.8fr; padding: 32px; } }
+    .ticks { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .ticks li { padding-left: 28px; position: relative; color: var(--ink-2); }
+    .ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-size: 0.8rem; font-weight: 800; display: grid; place-items: center; }
+    .daws { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .daws span { font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: var(--surface-2); }
 
-.rec { background: var(--recording); color: #fff; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 5vw; align-items: center; }
-.rec > div { display: grid; gap: 22px; justify-items: start; }
-.rec p { font-size: 1.1rem; max-width: 34em; }
-.rec svg { width: 100%; display: block; }
-.soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 64px); margin-top: 36px; }
-.soon p { color: var(--soft); margin-top: 6px; }
-.teacher { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); padding: clamp(28px, 4vw, 48px) var(--side); background: var(--tint); }
-.teacher img { width: clamp(84px, 9vw, 116px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; flex: none; display: block; }
-.teacher > div { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.teacher h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
-.teacher p { margin-top: 6px; max-width: 34em; }
-.last { background: var(--close); color: var(--ink); display: flex; flex-wrap: wrap; gap: 28px; align-items: end; justify-content: space-between; }
-.last h2 { max-width: 12em; }
-footer { background: var(--ink); color: #fff; padding: 28px var(--side); display: flex; flex-wrap: wrap; gap: 10px 24px; }
-footer span { margin-right: auto; }
+    /* Chord wheel to play, in the three sounds of the course */
+    .playit { display: grid; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 20px; }
+    @media (min-width: 760px) { .playit { grid-template-columns: 320px 1fr; gap: 44px; padding: 32px; } }
+    .wheel { position: relative; width: min(320px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); }
+    .wheel button { position: absolute; transform: translate(-50%, -50%); width: 25%; height: 25%; padding: 0; border: 0; border-radius: 50%; color: #fff; font: inherit; line-height: 1.15; cursor: pointer; touch-action: manipulation; }
+    .wheel button b { display: block; font: 700 1.2rem/1.1 Georgia, "Times New Roman", serif; }
+    .wheel button span { font-size: 0.82rem; font-weight: 600; }
+    .wheel .fT { background: var(--fn-T); } .wheel .fPD { background: var(--fn-PD); } .wheel .fD { background: var(--fn-D); }
+    .wheel button:hover { filter: brightness(1.06); }
+    .wheel button.now { box-shadow: 0 0 0 4px var(--ink); }
+    .wheel button:focus-visible, .sounds button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 3px; }
+    .wheel em { position: absolute; inset: 0; margin: auto; width: 42%; height: max-content; text-align: center; font-style: normal; font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+    .job { min-height: 1.55em; margin: 0 0 16px; font-weight: 600; }
+    .sounds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; }
+    .sounds span { font-weight: 700; margin-right: 4px; }
+    @media (max-width: 480px) { .sounds span { width: 100%; } .sounds button { flex: 1; padding: 0 8px; white-space: nowrap; } }
+    .sounds button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .sounds button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-@media (max-width: 960px) {
-  .hero h1 { font-size: clamp(2.5rem, 12.2vw, 4.8rem); }
-  .stage { height: auto; margin-top: 18px; }
-  .stage .intro { position: static; width: auto; padding: 0 var(--side); }
-  .harp { position: relative; height: 400px; margin-top: 10px; }
-  h1 br { display: none; }
-}
-@media (max-width: 820px) {
-  .top { gap: 16px; padding-block: 14px; font-size: .95rem; }
-  .steps, .soon, .zen, .rec { grid-template-columns: minmax(0, 1fr); }
-  .zen { min-height: 0; }
-  .zen .words { padding: 56px var(--side) 24px; }
-  .zen svg { position: relative; height: 380px; overflow: visible; transform: translateX(10.5%); }
-  .lessons a { width: calc((var(--len) * .8 + .2) * 100%); }
-}
-@media (max-width: 640px) { .top .hide { display: none; } }
-@media (max-width: 480px) { .teacher { align-items: flex-start; } .ear .row { width: 100%; } .ear .btn { flex: 1; padding: 0 10px; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-.touch { display: none; }
-@media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
-.hero .lead { font-size: 1.12rem; font-weight: 500; }
-.hero .small { font-size: 1rem; }
-.who { position: absolute; z-index: 2; right: var(--side); top: -62px; display: inline-flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1.3; }
-.who strong { display: block; }
-@media (max-width: 960px) { .who { position: static; margin: 18px var(--side) 6px; } }
-.who img { border-radius: 50%; display: block; }
-.who:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-.top .btn { min-height: 46px; padding: 0 18px !important; }
-.lessons a:hover span:first-child { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+    /* ZEN MASTER teaser (remove this block and the section marked ZEN MASTER to take it out) */
+    .zen { display: grid; gap: 24px; align-items: center; border-radius: var(--radius); padding: 24px; background: #1b1813; color: #f6f1e7; }
+    @media (min-width: 760px) { .zen { grid-template-columns: 320px 1fr; padding: 36px; gap: 44px; } }
+    .zen-fig { width: min(360px, 100%); margin: 0 auto; }
+    .zen-fig svg { display: block; width: 100%; height: auto; }
+    .ring circle { stroke: rgba(236, 210, 180, 0.2); stroke-width: 1.5; }
+    .ring-0 circle { fill: #241f19; } .ring-1 circle { fill: #2e271f; } .ring-2 circle { fill: #3a3027; } .ring-3 circle { fill: #483a2e; }
+    .ring text { text-anchor: middle; font: 600 21px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #d9cbb8; }
+    .ring-core { fill: #f6efe3; }
+    .zm-aura { fill: none; } .zm-robe { fill: var(--accent); } .zm-robe-fold { stroke: rgba(0,0,0,.18); stroke-width: 2; fill: none; }
+    .zm-hands, .zm-head, .zm-ear { fill: #e9c39b; } .zm-hands { stroke: rgba(0,0,0,.12); }
+    .zm-brow, .zm-brow-long, .zm-moustache { stroke: #f4f1ea; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .zm-eye { stroke: #3b2f25; stroke-width: 2; fill: none; stroke-linecap: round; }
+    .zm-beard { fill: #f4f1ea; stroke: rgba(0,0,0,.12); } .zm-mouth { fill: #3b2f25; transform-origin: 80px 76px; }
+    .zen.speaking .ring-core { animation: ring-glow 2.4s ease-in-out infinite; }
+    .zen.speaking .zm-mouth { animation: zen-talk .32s ease-in-out infinite alternate; }
+    @keyframes ring-glow { 50% { fill: #ffdcc4; } }
+    @keyframes zen-talk { to { transform: scaleY(3); } }
+    .zen .eyebrow { color: #f29a6b; }
+    .zen h2.title { color: #f6f1e7; }
+    .zen p { margin: 0 0 18px; color: #c9c1b3; max-width: 34em; }
+    .zen .btn { background: transparent; color: #f6f1e7; border-color: #6b6152; }
+    .zen-quote { min-height: 1.6em; margin: 14px 0 0 !important; font-style: italic; color: #f6f1e7 !important; opacity: 0; transition: opacity .8s; }
+    .zen-quote.on { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .zen.speaking .ring-core, .zen.speaking .zm-mouth { animation: none; } }
+    /* end ZEN MASTER */
+
+    .soon { display: grid; gap: 14px; }
+    @media (min-width: 760px) { .soon { grid-template-columns: repeat(3, 1fr); } }
+    .soon .card { border-style: dashed; }
+    .course-other { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .course-other > div:first-child { flex: 1; min-width: 240px; }
+    .course-other .ctas { margin: 0; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+
+    .about { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; padding: 24px; }
+    .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; }
+    #teacher { scroll-margin-top: 90px; }
+    .with { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--ink-2); font-size: .95rem; text-decoration: none; }
+    .with img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+    .with strong { color: var(--ink); }
+    .about > div { flex: 1 1 260px; }
+    .final { text-align: center; padding: 56px 0 64px; }
+    .final .ctas { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--ink-2); font-size: 0.9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+    footer a { text-decoration: none; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
 <body>
-<div class="hero" id="top">
-  <header class="top">
-    <a class="brand" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 29H32M9 22H32M15 15H32M20 8H32" stroke="currentColor" stroke-width="4.5"/></svg><span>Everything Sound<br>Academy</span></a>
-    <a class="hide" href="#lessons">Lessons</a><a class="hide" href="#recording">Recording</a><a data-count="top-log-in" href="https://theory.everythingsoundacademy.com/account.html">Log in</a><a class="btn solid hide" data-count="top-start-free" href="https://theory.everythingsoundacademy.com/">Start free</a>
-  </header>
-  <h1>Learn music theory <br>by playing it</h1>
-  <div class="stage">
-    <div class="intro">
-      <p class="lead">Thirteen notes make an octave. Thirteen lessons make the course. <span class="mouse">Run across the strings to play them.</span><span class="touch">Tap the strings to play them.</span></p>
-      <div class="row"><a class="btn solid" data-count="first-start-lesson-1" href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-01-pitch">Start lesson 1 free</a><a class="btn" data-count="first-open-sandbox" href="https://theory.everythingsoundacademy.com/sandbox.html">Open the Sandbox</a></div>
-      <p class="small">No sign-up needed.</p>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true">♪</span> Everything Sound Academy</a>
+      <span class="spacer"></span>
+      <a class="btn small" data-count="top-log-in" href="https://theory.everythingsoundacademy.com/account.html">Log in</a>
+      <a class="btn small primary" data-count="top-start-free" href="https://theory.everythingsoundacademy.com/">Start free</a>
     </div>
-    <a class="who" data-count="your-teacher" href="#teacher"><img src="images/tommaso.jpg" width="44" height="44" alt=""><span>Your teacher <strong>Dr Tommaso Perego</strong></span></a>
-    <svg class="harp" id="harp" role="img" aria-label="Thirteen strings from C to C, each shorter than the one below. Drag across them to play, or use the keys A to K."></svg>
-  </div>
-  <div class="ear">
-    <div><strong>Is the second note higher or lower?</strong><p id="say" role="status">Turn your sound on and listen.</p></div>
-    <div class="row"><button class="btn light" id="play" data-count="game-play">Play two notes</button><button class="btn" data-a="lower" disabled>Lower</button><button class="btn" data-a="higher" disabled>Higher</button></div>
-  </div>
-</div>
+  </header>
 
-<main>
-<section class="band" id="lessons">
-  <h2>Thirteen lessons, all free</h2>
-  <div class="steps">
-    <div><h3>Watch</h3><p>A short video explains one idea, on the keyboard and in the DAW.</p></div>
-    <div><h3>Play</h3><p>Quick exercises on the keyboard, checked the moment you answer.</p></div>
-    <div><h3>Create</h3><p>Write melodies and chords, then take them into your DAW as MIDI.</p></div>
-  </div>
-  <ol class="lessons" id="list"></ol>
-  <div class="row" style="margin-top:36px"><a class="btn solid" data-count="see-the-course" href="https://theory.everythingsoundacademy.com/">See the course</a><span>No sign-up needed. Your progress is saved in your browser.</span></div>
-</section>
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Music theory · free to start</p>
+        <h1>Learn music theory by <em>playing</em> it.</h1>
+        <p class="lead">Short videos, exercises that check themselves the moment you answer, and a Sandbox to compose your own music, all in your browser.</p>
+        <div class="ctas">
+          <a class="btn primary" data-count="first-start-lesson-1" href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-01-pitch">Start lesson 1 free →</a>
+          <a class="btn" data-count="first-open-sandbox" href="https://theory.everythingsoundacademy.com/sandbox.html">Open the Sandbox</a>
+        </div>
+        <p class="note">No sign-up needed. Your progress is saved in your browser.</p>
+        <a class="with" data-count="your-teacher" href="#teacher"><img src="images/tommaso.jpg" width="44" height="44" alt=""><span>Your teacher: <strong>Dr Tommaso Perego</strong></span></a>
+      </div>
 
-<!-- ZEN MASTER: a teaser for the final challenge. Remove from here to "end ZEN MASTER" to take it out. -->
-<section class="zen" id="zen">
-  <div class="words">
-    <h2>Four&nbsp;gates. No&nbsp;hints. One&nbsp;Master.</h2>
-    <p>He waits at the end of the course. One mistake, and the gate closes.</p>
-    <button class="btn light" id="hear" data-count="hear-zen-master">Hear him</button>
-    <p class="quote" id="quote" aria-live="polite"></p>
-  </div>
-  <svg viewBox="-500 0 1300 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" id="gates"></svg>
-</section>
-<!-- end ZEN MASTER -->
+      <aside class="try" aria-labelledby="try-title">
+        <h2 id="try-title">Try it now: higher or lower?</h2>
+        <p>Turn your sound on. Press play, then pick an answer.</p>
+        <div class="keys" id="keys" aria-hidden="true"></div>
+        <div class="choices">
+          <button type="button" class="choice" data-answer="lower">↓ Lower</button>
+          <button type="button" class="choice" data-answer="higher">↑ Higher</button>
+        </div>
+        <p class="try-status" id="try-status" role="status" aria-live="polite"></p>
+        <div class="try-row">
+          <button type="button" class="btn small" id="play" data-count="game-play">▶ Play the notes</button>
+          <span id="try-score">Round 1 of 3</span>
+        </div>
+      </aside>
+    </div>
 
-<section class="band">
-  <h2>Write something now</h2>
-  <p style="margin-top:18px;max-width:38em;font-size:1.15rem">Every row is a note of the scale, so nothing you put here is wrong. The full Sandbox adds chords, inversions, staff notation and MIDI export to Ableton Live, Logic Pro and Pro Tools.</p>
-  <div class="grid" id="grid"></div>
-  <div class="row"><button class="btn solid" id="go">Play your tune</button><button class="btn" id="mode">Switch to minor</button><button class="btn" id="clear">Clear</button><a class="btn" data-count="sandbox-section" href="https://theory.everythingsoundacademy.com/sandbox.html">Open the full Sandbox</a></div>
-</section>
+    <section class="block">
+      <div class="wrap">
+        <div class="playit">
+          <div class="wheel" role="group" aria-label="The chords of C major, in a circle"><button type="button" class="fT" data-chord="0" aria-label="I, C" style="left:50.0%;top:13.0%"><b>I</b><span>C</span></button><button type="button" class="fPD" data-chord="1" aria-label="ii, Dm" style="left:78.9%;top:26.9%"><b>ii</b><span>Dm</span></button><button type="button" class="fT" data-chord="2" aria-label="iii, Em" style="left:86.1%;top:58.2%"><b>iii</b><span>Em</span></button><button type="button" class="fPD" data-chord="3" aria-label="IV, F" style="left:66.1%;top:83.3%"><b>IV</b><span>F</span></button><button type="button" class="fD" data-chord="4" aria-label="V, G" style="left:33.9%;top:83.3%"><b>V</b><span>G</span></button><button type="button" class="fT" data-chord="5" aria-label="vi, Am" style="left:13.9%;top:58.2%"><b>vi</b><span>Am</span></button><button type="button" class="fD" data-chord="6" aria-label="vii°, Bdim" style="left:21.1%;top:26.9%"><b>vii°</b><span>Bdim</span></button><em>C major</em></div>
+          <div>
+            <h2 class="title">Press a chord, hear its job</h2>
+            <p class="sub" style="margin-bottom:14px">Green is home. Amber moves away. Red wants to come back. Try I, IV, V, I: a whole journey in four chords.</p>
+            <p class="job" id="job" role="status" aria-live="polite">Start with I, the home chord.</p>
+            <div class="sounds" id="sounds" role="group" aria-label="Choose the sound"><span>Sound</span><button type="button" data-sound="strings">Strings</button><button type="button" data-sound="piano-roll">Piano roll</button><button type="button" data-sound="spiral">Spiral</button></div>
+            <a class="btn primary" data-count="sandbox-section" href="https://theory.everythingsoundacademy.com/sandbox.html">Write your own in the Sandbox</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="band rec" id="recording">
-  <div>
-    <h2>Recording and Signal Flow</h2>
-    <p>From the live room to the control room and back, on a desk simulator laid out like the SSL AWS 900: gain staging, metering, Pro Tools, cue mixes and a scored signal flow exam. Module 1 is free, with the same account.</p>
-    <a class="btn light" data-count="recording-course" href="https://recording.everythingsoundacademy.com/">See the Recording course</a>
-  </div>
-  <svg viewBox="0 0 560 380" id="desk" aria-hidden="true"></svg>
-</section>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="title">How it works</h2>
+        <p class="sub">Every lesson follows the same three steps, so you always know what to do next.</p>
+        <div class="steps">
+          <article class="card"><span class="num">1</span><h3>Watch</h3><p>A short video explains one idea, on the keyboard and in the DAW.</p></article>
+          <article class="card"><span class="num">2</span><h3>Play</h3><p>Quick-fire exercises on a clickable keyboard, checked instantly. Hear it, see it, name it.</p></article>
+          <article class="card"><span class="num">3</span><h3>Create</h3><p>Write melodies and chord progressions, then take them into your DAW as MIDI.</p></article>
+        </div>
+      </div>
+    </section>
 
-<section class="band">
-  <h2>Coming next</h2>
-  <p style="margin-top:18px;font-size:1.15rem">Follow on <a data-count="to-tiktok" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a> or <a data-count="to-youtube" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a> to hear first.</p>
-  <div class="soon">
-    <div><h3>Composition &amp; Counterpoint</h3><p>Form, phrasing and writing several melodies that move together.</p></div>
-    <div><h3>Sound Design for Games</h3><p>Designing sounds that react, loop and tell the player what is happening.</p></div>
-    <div><h3>Sound Design for Film &amp; Radio</h3><p>Building worlds with sound: atmospheres, effects and the mix that carries a story.</p></div>
-  </div>
-</section>
+    <section class="block" id="course">
+      <div class="wrap">
+        <h2 class="title">Music Theory: every lesson free</h2>
+        <p class="sub">From your first note to modulation. Start anywhere, go at your own pace.</p>
+        <div class="modules">
+          <article class="card module">
+            <span class="free">Free</span>
+            <h3>Module 1 · Foundations</h3>
+            <ol>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-01-pitch">Pitch, tones and semitones</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-02-keyboard">The piano keyboard</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-03-intervals">Intervals</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-04-major-scale">The major scale</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-05-minor-scale">The minor scale</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-06-enharmony">Enharmony</a></li>
+            </ol>
+          </article>
+          <article class="card module">
+            <span class="free">Free</span>
+            <h3>Module 2 · Chords</h3>
+            <ol start="7">
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-07-chords">Building a chord</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-08-sevenths">Chords of seventh</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-09-chords-scale">Chords over a scale</a></li>
+            </ol>
+          </article>
+          <article class="card module">
+            <span class="free">Free</span>
+            <h3>Module 3 · Rhythm and harmony</h3>
+            <ol start="10">
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-10-rhythm">Rhythm and notation</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-11-gravity">Harmonic gravity</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-12-inversions">Inversions</a></li>
+              <li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-13-modulation">Modulation</a></li>
+            </ol>
+          </article>
+        </div>
+        <div class="ctas" style="margin-top:20px">
+          <a class="btn primary" data-count="see-the-course" href="https://theory.everythingsoundacademy.com/">See the course</a>
+        </div>
+      </div>
+    </section>
 
-<section class="teacher" id="teacher">
-  <img src="images/tommaso.jpg" width="480" height="480" loading="lazy" alt="Tommaso Perego, smiling">
-  <div><div><h2>Your teacher is Tommaso Perego</h2><p>Composer, sound designer, spatial audio researcher and senior lecturer.</p></div>
-  <div class="row" style="padding:0"><a class="btn" data-count="to-tiktok" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a><a class="btn" data-count="to-youtube" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a></div></div>
-</section>
-<section class="band last"><h2>The first string is waiting</h2><a class="btn solid" data-count="last-start-lesson-1" href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-01-pitch">Start lesson 1 free</a></section>
-</main>
-<footer><span>© <span id="year">2026</span> Everything Sound Academy</span><a data-count="to-tiktok" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a><a data-count="to-youtube" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a><a data-count="footer-theory-sign-in" href="https://theory.everythingsoundacademy.com/account.html">Theory sign-in</a><a data-count="footer-recording-sign-in" href="https://recording.everythingsoundacademy.com/account.html">Recording sign-in</a></footer>
-<script>
-{
-// 13 strings, one octave: C to C. Each string's length follows its real pitch (twice as high = half as long).
-const NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B', 'C'];
-const isBlack = (i) => NOTES[i].length > 1;
-const len = (i) => 2 ** (-i / 12);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    <!-- ZEN MASTER: a teaser for the final challenge. Remove from here to "end ZEN MASTER" to take it out. -->
+    <section class="block">
+      <div class="wrap">
+        <div class="zen" id="zen">
+          <div class="zen-fig" aria-hidden="true"><svg class="zen-rings" viewBox="-300 -300 600 600"><g class="ring ring-0"><circle r="292"/><text y="-260">Sound</text></g><g class="ring ring-1"><circle r="242"/><text y="-210">Names</text></g><g class="ring ring-2"><circle r="192"/><text y="-160">Harmony</text></g><g class="ring ring-3"><circle r="142"/><text y="-110">Gravity</text></g><circle class="ring-core" r="92"/><svg x="-74" y="-78" width="148" height="148" viewBox="0 0 160 160">
+  <circle class="zm-aura" cx="80" cy="78" r="70"/>
+  <path class="zm-robe" d="M20 150 C 24 104, 50 88, 80 88 C 110 88, 136 104, 140 150 Z"/>
+  <path class="zm-robe-fold" d="M80 92 L 66 150 M80 92 L 98 150"/>
+  <ellipse class="zm-hands" cx="80" cy="128" rx="20" ry="7"/>
+  <circle class="zm-head" cx="80" cy="58" r="26"/>
+  <ellipse class="zm-ear" cx="54" cy="60" rx="4" ry="7"/><ellipse class="zm-ear" cx="106" cy="60" rx="4" ry="7"/>
+  <path class="zm-brow" d="M62 50 q 8 -6 15 0 M83 50 q 7 -6 15 0"/>
+  <path class="zm-brow-long" d="M62 50 q -8 2 -12 12 M98 50 q 8 2 12 12"/>
+  <path class="zm-eye" d="M65 58 q 6 4 11 0 M84 58 q 6 4 11 0"/>
+  <path class="zm-beard" d="M62 70 C 64 96, 96 96, 98 70 C 92 80, 68 80, 62 70 Z"/>
+  <path class="zm-moustache" d="M68 70 q 12 -6 24 0"/>
+  <ellipse class="zm-mouth" cx="80" cy="76" rx="4" ry="1"/>
+</svg></svg></div>
+          <div>
+            <p class="eyebrow">The final challenge</p>
+            <h2 class="title">Will you ever be able to challenge the Music Theory Zen Master?</h2>
+            <p>At the end of the course, someone is waiting. Four gates. No hints. One mistake, and the gate closes.</p>
+            <button type="button" class="btn small" id="zen-hear" data-count="hear-zen-master">▶ Hear him</button>
+            <p class="zen-quote" id="zen-quote" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end ZEN MASTER -->
 
-// ---------- Sound: a plucked string (Karplus-Strong), made here, no files ----------
-let ctx = null, out = null;
-const made = new Map();
-function wake() {
-  if (!ctx) {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    out = ctx.createDynamicsCompressor();
-    out.connect(ctx.destination);
-  }
-  if (ctx.state === 'suspended') ctx.resume();
-  return ctx;
-}
-const awake = () => !!ctx && ctx.state === 'running';
-function buffer(midi) {
-  if (made.has(midi)) return made.get(midi);
-  const sr = ctx.sampleRate, f = 440 * 2 ** ((midi - 69) / 12), n = Math.floor(sr * 2.6);
-  const buf = ctx.createBuffer(1, n, sr), y = buf.getChannelData(0);
-  const period = sr / f - 0.5, p = Math.floor(period), frac = period - p;
-  let smooth = 0;
-  for (let i = 0; i <= p + 1; i++) { smooth += 0.45 * ((Math.random() * 2 - 1) - smooth); y[i] = smooth; }
-  const keep = 0.997 ** (220 / f);
-  const at = (i) => y[i - p] * (1 - frac) + y[i - p - 1] * frac;
-  for (let i = p + 2; i < n; i++) y[i] = keep * 0.5 * (at(i) + (i - p - 2 >= 0 ? y[i - p - 1] * (1 - frac) + y[i - p - 2] * frac : 0));
-  let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(y[i]));
-  for (let i = 0; i < n; i++) y[i] *= (0.8 / peak) * Math.min(1, (n - i) / 4000);
-  made.set(midi, buf);
-  return buf;
-}
-function sound(midi, when = 0, vol = 0.5) {
-  if (!ctx) return;
-  const src = ctx.createBufferSource(), g = ctx.createGain();
-  src.buffer = buffer(midi); g.gain.value = vol;
-  src.connect(g).connect(out); src.start(ctx.currentTime + when);
-}
+    <section class="block">
+      <div class="wrap">
+        <div class="sandbox">
+          <div>
+            <p class="eyebrow">The Sandbox · free</p>
+            <h2 class="title">Compose your own music</h2>
+            <p class="sub" style="margin-bottom:0">A composing tool that speaks music theory: every chord and note is shown by its grade in the key, so you learn while you write.</p>
+            <ul class="ticks">
+              <li>Any key, major or minor, as many bars as you like</li>
+              <li>Chords with 7ths and inversions, plus a melody grid</li>
+              <li>Piano view with fingering, staff notation and a chord sheet</li>
+              <li>Export MIDI and keep working in your DAW</li>
+            </ul>
+            <div class="daws" aria-label="Works with"><span>Ableton Live</span><span>Logic Pro</span><span>Pro Tools</span></div>
+          </div>
+          <div class="ctas">
+            <a class="btn primary" data-count="sandbox-section" href="https://theory.everythingsoundacademy.com/sandbox.html">Open the Sandbox →</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-// ---------- The picture ----------
-// tuned: how many strings are lit (the course page dims the lessons still to do).
-function harp(svg, { tuned = 13, labels = NOTES } = {}) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const add = (tag, cls) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); svg.append(e); return e; };
-  const body = add('path', 'body');
-  const strings = NOTES.map((_, i) => {
-    const c = `${isBlack(i) ? 'black' : ''} ${i < tuned ? '' : 'off'}`;
-    const haze = add('path', `haze ${c}`), line = add('path', `s ${c}`), text = add('text');
-    line.setAttribute('stroke-width', (5.2 - i * 0.28).toFixed(2));
-    text.textContent = labels[i];
-    return { i, haze, line, text, t0: -1, amp: 0, x: 0, y: 0 };
-  });
-  let W = 0, H = 0, gap = 0, raf = 0;
-  const shape = (s, d) => {
-    const L = W - s.x, a = s.x + L * 0.3, b = s.x + L * 0.7;
-    s.line.setAttribute('d', `M${s.x} ${s.y}C${a} ${s.y + d * 1.33} ${b} ${s.y + d * 1.33} ${W} ${s.y}`);
-  };
-  const haze = (s, e) => {
-    const L = W - s.x, a = s.x + L * 0.3, b = s.x + L * 0.7;
-    s.haze.setAttribute('d', e < 0.4 ? '' : `M${s.x} ${s.y}C${a} ${s.y + e * 1.33} ${b} ${s.y + e * 1.33} ${W} ${s.y}C${b} ${s.y - e * 1.33} ${a} ${s.y - e * 1.33} ${s.x} ${s.y}Z`);
-  };
-  function layout() {
-    W = svg.clientWidth; H = svg.clientHeight;
-    if (!W || !H) return;
-    const longest = W * (W < 961 ? 0.88 : 0.8), top = 34, foot = 34;
-    gap = (H - top - foot) / 12;
-    strings.forEach((s) => {
-      s.x = W - longest * len(s.i); s.y = H - foot - gap * s.i;
-      s.text.setAttribute('x', s.x - 14); s.text.setAttribute('y', s.y + 5);
-      shape(s, 0); haze(s, 0);
-    });
-    // The dark body follows the ends of the strings: an exponential curve, drawn point by point.
-    const edge = [];
-    for (let k = -1.4; k <= 13.4; k += 0.2) edge.push(`${(W - longest * len(k)).toFixed(1)} ${(H - foot - gap * k).toFixed(1)}`);
-    body.setAttribute('d', `M${W} ${H + 2}L${W - longest * len(-1.4)} ${H + 2}L${edge.join('L')}L${W} ${H - foot - gap * 13.4}Z`);
-  }
-  function frame(now) {
-    let busy = false;
-    for (const s of strings) {
-      if (s.t0 < 0) continue;
-      const t = (now - s.t0) / 1000, e = s.amp * Math.exp(-t * 2.1);
-      if (e < 0.35 || t < 0) { if (t >= 0) { s.t0 = -1; shape(s, 0); haze(s, 0); } else busy = true; continue; }
-      busy = true;
-      shape(s, e * Math.cos(t * (42 + s.i * 4))); haze(s, e);
-    }
-    raf = busy ? requestAnimationFrame(frame) : 0;
-  }
-  function pluck(i, { loud = true, delay = 0, vol = 0.5, big = 1 } = {}) {
-    const s = strings[i];
-    if (!s) return;
-    if (loud) sound(60 + i, delay / 1000, vol);
-    if (calm) { s.haze.style.opacity = 1; return; }
-    s.t0 = performance.now() + delay; s.amp = Math.min(gap * 0.62, 24) * big;
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-  // Strum: every string the pointer crosses is plucked. The first press turns the sound on.
-  let last = null;
-  const at = (e) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) }; };
-  svg.addEventListener('pointerdown', (e) => {
-    wake();
-    const p = at(e), s = strings.reduce((a, b) => (Math.abs(b.y - p.y) < Math.abs(a.y - p.y) ? b : a));
-    if (p.x > s.x - 40) pluck(s.i);
-    last = p;
-  });
-  svg.addEventListener('pointermove', (e) => {
-    const p = at(e);
-    if (last) for (const s of strings) if ((last.y - s.y) * (p.y - s.y) < 0 && p.x > s.x) pluck(s.i, { loud: awake(), vol: 0.35 });
-    last = p;
-  });
-  svg.addEventListener('pointerleave', () => { last = null; });
-  // Computer keys, as in a DAW: A W S E D F T G Y H U J K.
-  addEventListener('keydown', (e) => {
-    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
-    const i = 'awsedftgyhujk'.indexOf(e.key.toLowerCase());
-    if (i >= 0) { wake(); pluck(i); }
-  });
-  const ro = new ResizeObserver(layout); ro.observe(svg); layout();
-  if (!calm) strings.forEach((s) => pluck(s.i, { loud: false, delay: 350 + s.i * 75, big: 0.8 }));
-  return { pluck };
-}
+    <section class="block">
+      <div class="wrap">
+        <h2 class="title">Other courses</h2>
+        <p class="sub">More courses on the same platform, with the same Watch, Play, Create approach. Follow on <a data-count="to-tiktok" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a> or <a data-count="to-youtube" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a> to hear first.</p>
+        <article class="card course-other" id="recording">
+          <div>
+            <span class="free">Module 1 free</span>
+            <h3>Recording and Signal Flow</h3>
+            <p>From the live room to the control room and back, on a desk simulator laid out like the SSL AWS 900: gain staging, metering, Pro Tools in and out, cue mixes and a scored signal flow exam. Already in Music Theory? Use the same account.</p>
+          </div>
+          <div class="ctas">
+            <a class="btn" data-count="recording-course" href="https://recording.everythingsoundacademy.com/">See the Recording course →</a>
+          </div>
+        </article>
+        <div class="soon">
+          <article class="card"><span class="tag">Coming soon</span><h3>Composition &amp; Counterpoint</h3><p>Form, phrasing and writing several melodies that move together.</p></article>
+          <article class="card"><span class="tag">Coming soon</span><h3>Sound Design for Games</h3><p>Designing sounds that react, loop and tell the player what is happening.</p></article>
+          <article class="card"><span class="tag">Coming soon</span><h3>Sound Design for Film &amp; Radio</h3><p>Building worlds with sound: atmospheres, effects and the mix that carries a story.</p></article>
+        </div>
+      </div>
+    </section>
 
-const MODULES = [
-  ['Foundations', ['Pitch, tones and semitones', 'The piano keyboard', 'Intervals', 'The major scale', 'The minor scale', 'Enharmony']],
-  ['Chords', ['Building a chord', 'Chords of seventh', 'Chords over a scale']],
-  ['Rhythm and harmony', ['Rhythm and notation', 'Harmonic gravity', 'Inversions', 'Modulation']],
-];
-// Four nested gates with the Master at the end: far things light, near things dark.
-function gates(svg) {
-  const cx = 400, floor = 470;
-  const gate = (w, h, fill, edge, drop) => {
-    const l = cx - w / 2, r = cx + w / 2, b = floor + drop, t = b - h, c = w * 0.5;
-    const hole = `M${l} ${b}V${t + c}C${l} ${t + c * 0.35} ${cx - c * 0.45} ${t} ${cx} ${t - c * 0.25}C${cx + c * 0.45} ${t} ${r} ${t + c * 0.35} ${r} ${t + c}V${b}Z`;
-    return `<path fill="${fill}" fill-rule="evenodd" d="M-2600 -900H2400V${b}H-2600Z${hole}"/><rect x="-2600" y="${b - 1}" width="5000" height="400" fill="${edge}"/><path fill="none" stroke="${edge}" stroke-width="${w / 26}" d="${hole.replace('Z', '')}"/>`;
-  };
-  svg.innerHTML = `
-  <defs><radialGradient id="g"><stop offset="0" stop-color="var(--sun-hot)"/><stop offset=".3" stop-color="#ffa46b"/><stop offset="1" stop-color="var(--sun)"/></radialGradient>
-  <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8b4c" stop-opacity=".9"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></linearGradient></defs>
-  <rect x="-600" y="-300" width="2000" height="1300" fill="var(--sun)"/><circle class="sun" cx="400" cy="330" r="150" fill="url(#g)"/>
-  ${gate(150, 215, '#c0541d', '#df5f1a', 0)}${gate(250, 330, '#853f1d', '#9d481e', 22)}${gate(376, 462, '#572d1a', '#6d361c', 58)}${gate(540, 625, '#23201e', '#382116', 112)}
-  <path d="M340 470H460L640 660H160Z" fill="url(#f)"/>
-  <g fill="#0e0b0a"><path d="M338 474C342 440 366 424 400 424S458 440 462 474C440 482 360 482 338 474Z"/><circle cx="400" cy="400" r="19"/><ellipse cx="380.500" cy="402" rx="3" ry="6"/><ellipse cx="419.500" cy="402" rx="3" ry="6"/><path d="M387 410C388 442 397 452 400 455C403 452 412 442 413 410Z"/></g>
-  <path d="M418 392c4 10 3 22-3 30M432 431c14 6 24 18 28 40" stroke="#ffa973" stroke-width="2.500" fill="none"/>
-  <path d="M352 478L448 478L520 560H250Z" fill="#0e0b0a" opacity=".35"/>`;
-}
+    <section class="block">
+      <div class="wrap">
+        <div class="card about" id="teacher">
+          <img class="avatar" src="images/tommaso.jpg" width="120" height="120" alt="Tommaso Perego, smiling" loading="lazy">
+          <div>
+            <p class="eyebrow">Your teacher</p>
+            <h2 class="title">Tommaso Perego</h2>
+            <p class="sub" style="margin-bottom:12px">Composer, sound designer, spatial audio researcher and senior lecturer.</p>
+            <div class="ctas">
+              <a class="btn small" data-count="to-tiktok" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a>
+              <a class="btn small" data-count="to-youtube" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-const $ = (id) => document.getElementById(id);
-const h = harp($('harp'));
+    <section class="final">
+      <div class="wrap">
+        <h2 class="title">Your first lesson is one click away.</h2>
+        <p class="sub" style="margin-left:auto;margin-right:auto">Free, no sign-up, works in your browser.</p>
+        <div class="ctas">
+          <a class="btn primary" data-count="last-start-lesson-1" href="https://theory.everythingsoundacademy.com/lesson.html?lesson=mt-01-pitch">Start lesson 1 free →</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-// Higher or lower? The strings stay still until the answer, so only the ear can help.
-let q = null, score = 0, rounds = 0;
-const answers = [...document.querySelectorAll('[data-a]')];
-$('play').onclick = () => {
-  wake();
-  if (!q) {
-    const a = Math.floor(Math.random() * 13); let b = a; while (b === a) b = Math.floor(Math.random() * 13);
-    q = { a, b }; answers.forEach((x) => { x.disabled = false; x.classList.remove('right', 'wrong'); });
-    $('say').textContent = 'Listen, then choose.'; $('play').textContent = 'Hear them again';
-  }
-  sound(60 + q.a, 0.05); sound(60 + q.b, 0.8);
-};
-answers.forEach((btn) => { btn.onclick = () => {
-  if (!q) return;
-  const right = q.b > q.a ? 'higher' : 'lower', ok = btn.dataset.a === right, d = Math.abs(q.b - q.a);
-  rounds++; if (ok) score++;
-  answers.forEach((x) => { x.disabled = true; x.classList.add(x.dataset.a === right ? 'right' : 'wrong'); });
-  $('say').textContent = `${ok ? 'Right.' : 'Not this time.'} ${NOTES[q.a]} to ${NOTES[q.b]}: ${d} semitone${d > 1 ? 's' : ''} ${right}. Score ${score} of ${rounds}.`;
-  h.pluck(q.a); h.pluck(q.b, { delay: 700 });
-  q = null; $('play').textContent = 'Two more';
-}; });
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Everything Sound Academy</span>
+      <span class="spacer"></span>
+      <a data-count="to-tiktok" href="https://www.tiktok.com/@everythingsoundacademy" rel="noopener">TikTok</a>
+      <a data-count="to-youtube" href="https://www.youtube.com/channel/UCGnTa5FlnEpoNpj4VR3JW4Q" rel="noopener">YouTube</a>
+      <a data-count="footer-theory-sign-in" href="https://theory.everythingsoundacademy.com/account.html">Theory sign-in</a>
+      <a data-count="footer-recording-sign-in" href="https://recording.everythingsoundacademy.com/account.html">Recording sign-in</a>
+    </div>
+  </footer>
 
-// Lessons: each line is as long as its string, and the letters narrow as the pitch rises.
-const IDS = ['mt-01-pitch', 'mt-02-keyboard', 'mt-03-intervals', 'mt-04-major-scale', 'mt-05-minor-scale', 'mt-06-enharmony', 'mt-07-chords', 'mt-08-sevenths', 'mt-09-chords-scale', 'mt-10-rhythm', 'mt-11-gravity', 'mt-12-inversions', 'mt-13-modulation'];
-let n = 0;
-$('list').innerHTML = MODULES.map(([name, list]) => `<li class="mod">${name}</li>` + list.map((t) => {
-  const i = n++;
-  return `<li><a href="https://theory.everythingsoundacademy.com/lesson.html?lesson=${IDS[i]}" style="--len:${len(i).toFixed(3)};--wide:${Math.round(125 - i * 4.2)}%"><span>${t}</span><span class="note">Lesson ${i + 1}, ${NOTES[i]}</span></a></li>`;
-}).join('')).join('');
+  <script>
+    // The course's three sounds (Strings, Piano roll, Spiral), made here with Web Audio, no files.
+    // The same code as js/sound.js in the theory site's repo.
+    const Sound = (() => {
+      const GAIN = { strings: 0.85, 'piano-roll': 0.9, spiral: 0.52 };
+      let ctx = null, bus = null, id = 'spiral';
+      try { const kept = JSON.parse(localStorage.getItem('es.sound')); if (GAIN[kept]) id = kept; } catch (e) { /* storage blocked */ }
+      const plucked = new Map(); // MIDI note -> a plucked string, worked out once per page
 
-gates($('gates'));
-let voice = null;
-$('hear').onclick = () => {
-  voice = voice || new Audio('https://theory.everythingsoundacademy.com/audio/zen/zen-locked.mp3');
-  const stop = () => { $('zen').classList.remove('speaking'); $('hear').textContent = 'Hear him'; };
-  if (!voice.paused) { voice.pause(); stop(); return; }
-  voice.currentTime = 0; voice.onended = stop; $('zen').classList.add('speaking'); $('hear').textContent = 'Stop';
-  $('quote').textContent = '“The cup is not yet full. Finish every lesson. Then come.”';
-  voice.play().catch(stop);
-};
+      /** A plucked string (Karplus-Strong): a short burst of noise that keeps going round, a little softer each time. */
+      function stringBuffer(ctx, freq) {
+        const midi = Math.round(69 + 12 * Math.log2(freq / 440));
+        if (plucked.has(midi)) return plucked.get(midi);
+        const sr = ctx.sampleRate;
+        const n = Math.floor(sr * 2.6);
+        const buf = ctx.createBuffer(1, n, sr);
+        const y = buf.getChannelData(0);
+        const period = sr / freq - 0.5;
+        const p = Math.floor(period);
+        const frac = period - p;
+        let smooth = 0;
+        for (let i = 0; i <= p + 1; i++) { smooth += 0.45 * ((Math.random() * 2 - 1) - smooth); y[i] = smooth; }
+        const keep = 0.997 ** (220 / freq);
+        for (let i = p + 2; i < n; i++) {
+          const now = y[i - p] * (1 - frac) + y[i - p - 1] * frac;
+          const before = i - p - 2 >= 0 ? y[i - p - 1] * (1 - frac) + y[i - p - 2] * frac : 0;
+          y[i] = keep * 0.5 * (now + before);
+        }
+        let peak = 1e-6;
+        for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(y[i]));
+        for (let i = 0; i < n; i++) y[i] *= (0.8 / peak) * Math.min(1, (n - i) / 4000);
+        plucked.set(midi, buf);
+        return buf;
+      }
 
-// Eight steps, one scale.
-const MAJ = [0, 2, 4, 5, 7, 9, 11, 12], MIN = [0, 2, 3, 5, 7, 8, 10, 12];
-const DEG = ['#d9534f', '#ef7a35', '#e0a028', '#6aa84f', '#2a9d8f', '#4a7fd0', '#8a5cc2', '#d9534f'];
-const NAMES = [['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'], ['C', 'D', 'E♭', 'F', 'G', 'A♭', 'B♭', 'C']];
-let minor = false, tune = [0, 2, 4, 7, 5, 4, 1, 2], timer = 0, step = 0;
-function draw() {
-  $('grid').innerHTML = [7, 6, 5, 4, 3, 2, 1, 0].map((r) => `<span>${NAMES[+minor][r]}</span>` + tune.map((v, c) =>
-    `<button data-r="${r}" data-c="${c}" class="${v === r ? 'on' : ''}" style="--deg:${DEG[r]}" aria-pressed="${v === r}" aria-label="Step ${c + 1}, ${NAMES[+minor][r]}"></button>`).join('')).join('');
-}
-const pitch = (r) => 60 + (minor ? MIN : MAJ)[r];
-$('grid').onclick = (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  const r = +b.dataset.r, c = +b.dataset.c; wake();
-  tune[c] = tune[c] === r ? -1 : r; if (tune[c] >= 0 && !timer) sound(pitch(r));
-  document.querySelectorAll(`#grid [data-c="${c}"]`).forEach((x) => { const on = +x.dataset.r === tune[c]; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-};
-const tick = () => {
-  document.querySelectorAll('#grid .now').forEach((x) => x.classList.remove('now'));
-  if (tune[step] >= 0) { sound(pitch(tune[step])); document.querySelector(`#grid [data-c="${step}"][data-r="${tune[step]}"]`).classList.add('now'); }
-  step = (step + 1) % 8;
-};
-$('go').onclick = () => {
-  if (timer) { clearInterval(timer); timer = 0; document.querySelectorAll('#grid .now').forEach((x) => x.classList.remove('now')); $('go').textContent = 'Play your tune'; return; }
-  wake(); step = 0; tick(); timer = setInterval(tick, 300); $('go').textContent = 'Stop';
-};
-$('mode').onclick = () => { minor = !minor; $('mode').textContent = minor ? 'Switch to major' : 'Switch to minor'; draw(); };
-$('clear').onclick = () => { tune = Array(8).fill(-1); draw(); };
-draw();
+      function playTone(ctx, to, sound, freq, t, vol, dur) {
+        const g = ctx.createGain();
+        g.connect(to);
+        if (sound === 'strings') {
+          const s = ctx.createBufferSource();
+          s.buffer = stringBuffer(ctx, freq);
+          g.gain.value = vol;
+          s.connect(g);
+          s.start(t);
+          return;
+        }
+        const o = ctx.createOscillator();
+        o.frequency.value = freq;
+        if (sound === 'piano-roll') {
+          const end = t + Math.max(0.12, dur);
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(Math.min(freq * 9, 12000), t);
+          lp.frequency.exponentialRampToValueAtTime(freq * 2, t + 0.35);
+          o.type = 'sawtooth';
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vol * 0.5, t + 0.008);
+          g.gain.setTargetAtTime(vol * 0.24, t + 0.02, 0.18);
+          g.gain.setTargetAtTime(0, end, 0.05);
+          o.connect(lp);
+          lp.connect(g);
+          o.start(t);
+          o.stop(end + 0.35);
+          return;
+        }
+        // Spiral: a bell, one pure tone and a quick high overtone.
+        const long = Math.max(2.2, dur + 0.6);
+        const o2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        o2.frequency.value = freq * 2.76;
+        g2.gain.setValueAtTime(vol * 0.25, t);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        g2.connect(to);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(vol * 0.8, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + long);
+        o.connect(g);
+        o2.connect(g2);
+        o.start(t);
+        o2.start(t);
+        o.stop(t + long + 0.1);
+        o2.stop(t + 0.7);
+      }
+      return {
+        get id() { return id; },
+        set id(v) { id = v; try { localStorage.setItem('es.sound', JSON.stringify(v)); } catch (e) { /* storage blocked */ } },
+        get on() { return !!ctx; },
+        // Fade out whatever is still sounding, then start a clean output, so a new play never stacks on an old one.
+        fresh() {
+          if (!ctx) {
+            ctx = new (window.AudioContext || window.webkitAudioContext)();
+            this.out = ctx.createDynamicsCompressor();
+            this.out.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+          if (bus) { const old = bus; old.gain.setTargetAtTime(0, ctx.currentTime, 0.015); setTimeout(() => old.disconnect(), 200); }
+          bus = ctx.createGain();
+          bus.connect(this.out);
+        },
+        note(midi, after = 0, vol = 0.6, dur = 0.55) {
+          playTone(ctx, bus, id, 440 * 2 ** ((midi - 69) / 12), ctx.currentTime + 0.05 + after, vol * GAIN[id], dur);
+        },
+      };
+    })();
 
-// The desk: eight channels, drawn from numbers.
-$('desk').innerHTML = [.62, .8, .35, .7, .52, .9, .44, .6].map((v, i) => {
-  const x = 14 + i * 68, y = 330 - v * 190;
-  return `<rect x="${x}" y="0" width="58" height="380" fill="#a50836"/><circle cx="${x + 29}" cy="34" r="17" fill="#fff"/><path d="M${x + 29} 34L${x + 29 + 14 * Math.cos(v * 5 - 4)} ${34 + 14 * Math.sin(v * 5 - 4)}" stroke="#a50836" stroke-width="4"/><circle cx="${x + 29}" cy="84" r="17" fill="#ff9db8"/><path d="M${x + 29} 84L${x + 29 + 14 * Math.cos(v * 9)} ${84 + 14 * Math.sin(v * 9)}" stroke="#a50836" stroke-width="4"/><path d="M${x + 22} 134V352" stroke="#5c0320" stroke-width="6"/><path d="M${x + 45} 352V${352 - v * 200}" stroke="#ffd0dc" stroke-width="7" stroke-dasharray="7 4"/><rect x="${x + 6}" y="${y}" width="32" height="46" fill="#fff"/><path d="M${x + 6} ${y + 23}h32" stroke="#a50836" stroke-width="4"/>`;
-}).join('');
+    // The chord wheel: press a chord, hear it and read its job in the key.
+    (() => {
+      const NOTES = [[48, 60, 64, 67], [50, 62, 65, 69], [52, 59, 64, 67], [53, 60, 65, 69], [43, 59, 62, 67], [45, 60, 64, 69], [47, 59, 62, 65]];
+      const JOB = {
+        fT: 'home, or close to it. Nothing pulls.',
+        fPD: 'it moves away from home.',
+        fD: 'tension. It wants to come back to I.',
+      };
+      const buttons = [...document.querySelectorAll('.wheel button')];
+      const job = document.getElementById('job');
+      const press = (b) => {
+        Sound.fresh();
+        NOTES[b.dataset.chord].forEach((m, i) => Sound.note(m, i * 0.012, i ? 0.32 : 0.4, 1.4));
+        buttons.forEach((x) => x.classList.toggle('now', x === b));
+        job.textContent = `${b.querySelector('b').textContent}, ${b.querySelector('span').textContent}: ${JOB[b.className.split(' ')[0]]}`;
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => press(b)));
+      const choices = [...document.querySelectorAll('#sounds button')];
+      const mark = () => choices.forEach((c) => c.setAttribute('aria-pressed', c.dataset.sound === Sound.id));
+      choices.forEach((c) => c.addEventListener('click', () => {
+        Sound.id = c.dataset.sound;
+        mark();
+        press(buttons.find((b) => b.classList.contains('now')) || buttons[0]);
+      }));
+      mark();
+    })();
 
-$('year').textContent = new Date().getFullYear();
-}
+    // "Higher or lower?": three rounds. The keys light up only after the answer, so the ear does the work.
+    (() => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const keysEl = document.getElementById('keys');
+      const status = document.getElementById('try-status');
+      const scoreEl = document.getElementById('try-score');
+      const playBtn = document.getElementById('play');
+      const choices = [...document.querySelectorAll('.choice')];
+      // One octave and a bit: C4 to E5 (white keys), black keys placed between.
+      const whites = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76];
+      const blacks = [61, 63, 66, 68, 70, 73, 75];
+      const keyEl = {};
+      whites.forEach((m) => { const d = document.createElement('div'); d.className = 'w'; keysEl.append(d); keyEl[m] = d; });
+      blacks.forEach((m) => {
+        const d = document.createElement('div');
+        d.className = 'b';
+        const left = whites.indexOf(m - 1);
+        d.style.left = `calc(${((left + 1) / whites.length) * 100}% - 3.5%)`;
+        keysEl.append(d);
+        keyEl[m] = d;
+      });
+
+      const light = (...notes) => Object.entries(keyEl).forEach(([m, k]) => k.classList.toggle('on', notes.includes(+m)));
+      // The step waiting after an answer (next round, or the final score). Pressing ▶ runs it at once.
+      let next = null, nextTimer = null;
+      function later(fn, ms) { next = fn; nextTimer = setTimeout(runNext, ms); }
+      function runNext() { clearTimeout(nextTimer); const fn = next; next = null; if (fn) fn(); }
+
+      let round = 0, score = 0, q = null, answered = false, played = false;
+      const all = [...whites, ...blacks].sort((a, b) => a - b);
+      function newQuestion() {
+        const a = all[Math.floor(Math.random() * all.length)];
+        let b = a;
+        while (b === a) b = all[Math.floor(Math.random() * all.length)];
+        q = { a, b, answer: b > a ? 'higher' : 'lower' };
+        answered = false;
+        choices.forEach((c) => { c.classList.remove('right', 'wrong'); c.disabled = false; });
+        status.textContent = '';
+        light();
+        scoreEl.textContent = `Round ${round + 1} of 3`;
+      }
+      function play() {
+        Sound.fresh();
+        played = true;
+        Sound.note(q.a); Sound.note(q.b, 0.7);
+      }
+      playBtn.addEventListener('click', () => {
+        if (next) { runNext(); return; } // skip the wait: straight to the next round (or the score)
+        if (round >= 3) { round = 0; score = 0; playBtn.textContent = '▶ Play the notes'; newQuestion(); }
+        play();
+      });
+      choices.forEach((c) => c.addEventListener('click', () => {
+        if (answered) return;
+        if (!played) { status.textContent = 'Press ▶ Play the notes first.'; return; }
+        answered = true;
+        const ok = c.dataset.answer === q.answer;
+        if (ok) score++;
+        choices.forEach((x) => { x.disabled = true; if (x.dataset.answer === q.answer) x.classList.add('right'); });
+        if (!ok) c.classList.add('wrong');
+        light(q.a, q.b);
+        const d = Math.abs(q.b - q.a);
+        status.textContent = `${ok ? '✓ Right!' : '✗ Not quite.'} The second note was ${d} semitone${d === 1 ? '' : 's'} ${q.answer === 'higher' ? 'higher' : 'lower'}.`;
+        round++;
+        if (round < 3) {
+          later(() => { newQuestion(); play(); }, 1600);
+        } else {
+          later(() => {
+            scoreEl.textContent = `${score} / 3`;
+            status.textContent = score === 3 ? 'Perfect! You have the ears for it: lesson 1 is waiting.' : 'Nice start: lesson 1 trains exactly this.';
+            playBtn.textContent = '↻ Play again';
+          }, 1200);
+        }
+      }));
+      newQuestion();
+    })();
+
+    // ZEN MASTER teaser: one of his recorded lines from the course site, the words shown while he speaks.
+    (() => {
+      const box = document.getElementById('zen');
+      const btn = document.getElementById('zen-hear');
+      const quote = document.getElementById('zen-quote');
+      if (!box || !btn) return;
+      const line = { file: 'zen-locked', words: '“The cup is not yet full. Finish every lesson. Then come.”' };
+      let a = null;
+      const stop = () => { box.classList.remove('speaking'); btn.textContent = '▶ Hear him'; };
+      btn.addEventListener('click', () => {
+        if (a && !a.paused) { a.pause(); stop(); return; }
+        a = a || new Audio(`https://theory.everythingsoundacademy.com/audio/zen/${line.file}.mp3`);
+        a.currentTime = 0;
+        a.onended = stop;
+        a.onerror = stop;
+        quote.textContent = line.words;
+        quote.classList.add('on');
+        box.classList.add('speaking');
+        btn.textContent = '■ Stop';
+        a.play().catch(stop);
+      });
+    })();
+    // end ZEN MASTER
 
     // Counts visits and clicks, without cookies: the database keeps daily totals only, nothing about a person
     // (supabase/visits.sql in the theory site's repo; js/visits.js there is the same thing for that site).
@@ -492,6 +658,6 @@ $('year').textContent = new Date().getFullYear();
         send('click', item);
       });
     })();
-</script>
+  </script>
 </body>
 </html>
